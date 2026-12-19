@@ -1,7 +1,7 @@
 {
-  "name": "nexus-fca",
+  "name": "rahat-khan-rs-fca",
   "version": "5.4.0",
-  "description": "Nexus-FCA - Advanced Facebook Messenger API (MQTT) with UA fingerprint lock, cookie refresher, anti-lock session guard and massive-load protections | Team Nexus",
+  "description": "RAHAT KHAN-FCA - Advanced Facebook Messenger API (MQTT) with UA fingerprint lock, cookie refresher, anti-lock session guard and massive-load protections | Team RAHAT KHAN",
   "main": "index.js",
   "types": "index.d.ts",
   "repository": {
@@ -12,13 +12,13 @@
   "bugs": {
     "url": "https://github.com/Nexus-016/Nexus-fCA/issues"
   },
-  "author": "Team Nexus (Al Amin)",
+  "author": "Team Rahat (Al Amin)",
   "license": "MIT",
   "keywords": [
     "facebook",
     "chat",
     "api",
-    "nexus-fca",
+    "rahat-khan-rs-fca",
     "messenger",
     "bot",
     "automation",
