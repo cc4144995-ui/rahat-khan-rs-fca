@@ -1,6 +1,6 @@
-# 📚 Nexus-FCA Complete API Documentation
+# 📚 RAHAT-FCA Complete API Documentation
 
-> **Complete guide for all Nexus-FCA methods, functions, and features**
+> **Complete guide for all RAHAT-FCA methods, functions, and features**
 
 ---
 
@@ -8,7 +8,7 @@
 
 ### **Installation & Basic Setup**
 ```bash
-npm install nexus-fca
+npm install rahat-khan-rs-fca
 ```
 
 ```javascript
@@ -31,7 +31,7 @@ if (result.success) {
 
 ## 🔐 Login Methods
 
-### **1. Nexus Login (Recommended)**
+### **1. RAHAT Login (Recommended)**
 ```javascript
 const { nexusLogin } = require('nexus-fca');
 
