@@ -1,4 +1,4 @@
-# Nexus-FCA — API Methods Reference
+# RAHAT-FCA — API Methods Reference
 
 A quick reference for every `api.*` method. All methods from the `src/` directory are attached to the `api` object automatically.
 
