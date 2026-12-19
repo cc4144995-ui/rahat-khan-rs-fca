@@ -1,5 +1,5 @@
 "use strict";
-// Nexus-FCA: Advanced and Safe Facebook Chat API (Enhanced Version)
+// rahat-khan-rs-fca: Advanced and Safe Facebook Chat API (Enhanced Version)
 const utils = require("./utils");
 const log = require("npmlog");
 const { execSync } = require('child_process');
@@ -44,7 +44,7 @@ function printIdentityBanner(uid, name) {
   const cleanName = name || 'Unknown';
 
   if (gradient) {
-    const title = '✨ ACTIVE LIVE SESSION';
+    const title = '✨ ACTIVE LIVE SESSION Khan Rahul RK'❤️;
     const border = '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━';
 
     console.log(gradient.summer('\n' + border));
@@ -56,7 +56,7 @@ function printIdentityBanner(uid, name) {
   } else {
     // Fallback for non-gradient environments
     console.log('\n----------------------------------------');
-    console.log(' ACTIVE LIVE SESSION');
+    console.log(' ACTIVE LIVE SESSION Khan Rahul RK'❤️);
     console.log('----------------------------------------');
     console.log(` Name : ${cleanName}`);
     console.log(` UID  : ${uid}`);
@@ -1363,7 +1363,7 @@ async function integratedNexusLogin(credentials = null, options = {}) {
             }
 
             Logger.success('BOT-INIT', 'Bot initialized successfully');
-            Logger.success('READY', '🚀 Nexus-FCA is now ready for use');
+            Logger.success('READY', '🚀 Rahat-khan-rs-FCA is now ready for use');
             Logger.info('STATUS', `Bot online | User ID: ${api.getCurrentUserID()}`);
 
             resolve({
