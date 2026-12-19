@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://i.ibb.co/Sk61FGg/Dragon-Fruit-1.jpg" alt="RAHAT-FCA" width="480" />
+  <img src="[https://i.ibb.co/Sk61FGg/Dragon-Fruit-1.jpg](https://files.catbox.moe/5rlqez.jpg)" alt="RAHAT-FCA" width="480" />
 </p>
 
 # RAHAT-FCA
