@@ -1,6 +1,6 @@
 "use strict";
 /* ═══════════════════════════════════════════════════════════════════════════
- *  Nexus-fCA E2EE Bridge  (v1.0.0)
+ *  RAHAT-fCA E2EE Bridge  (v1.0.0)
  *  Labyrinth native bridge integration
  *
  *  Sections:
