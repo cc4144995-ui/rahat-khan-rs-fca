@@ -1,4 +1,4 @@
-// Nexus-FCA: Advanced TypeScript Definitions
+// RAHAT-FCA: Advanced TypeScript Definitions
 // Enhanced with modern types and better error handling
 
 declare module 'nexus-fca' {
@@ -1025,7 +1025,7 @@ declare module 'nexus-fca' {
     class CompatibilityLayer {
         constructor(api: IFCAU_API);
         
-        // Nexus-FCA compatibility utilities
+        // RAHAT-FCA compatibility utilities
         createWrapper(packageName: 'nexus-fca'): any;
         createLegacyApi(): any;
         autoAdapt(api: any): any;
