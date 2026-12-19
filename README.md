@@ -1,17 +1,17 @@
 <p align="center">
-  <img src="https://i.ibb.co/Sk61FGg/Dragon-Fruit-1.jpg" alt="Nexus-FCA" width="480" />
+  <img src="https://i.ibb.co/Sk61FGg/Dragon-Fruit-1.jpg" alt="RAHAT-FCA" width="480" />
 </p>
 
-# Nexus-FCA
+# RAHAT-FCA
 
-[![npm version](https://img.shields.io/npm/v/nexus-fca)](https://www.npmjs.com/package/nexus-fca)
-[![npm downloads](https://img.shields.io/npm/dm/nexus-fca)](https://www.npmjs.com/package/nexus-fca)
+[![npm version](https://img.shields.io/npm/v/rahat-khan-rs-fca)](https://www.npmjs.com/package/rahat-khan-rs-fca)
+[![npm downloads](https://img.shields.io/npm/dm/rahat-khan-rs-fca)](https://www.npmjs.com/package/rahat-khan-rs-fca)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE-MIT)
-[![GitHub](https://img.shields.io/badge/github-Nexus--016%2FNexus--fCA-blue)](https://github.com/Nexus-016/Nexus-fCA)
+[![GitHub](https://img.shields.io/badge/github-Nexus--016%2FNexus--fCA-blue)](https://github.com/cc4144995-ui/rahat-khan-rs-fca)
 
 A hardened, high-performance Facebook Messenger client library for Node.js.
 
-Nexus-FCA speaks the same task channel the Messenger application uses — the LightSpeed protocol over MQTT — and falls back to proven web endpoints transparently. It ships with full GoatBot V2 compatibility, a local-first session architecture (cookies never leave the machine), UA fingerprint locking, an anti-lock session guard, and bounded-memory delivery infrastructure designed for long-running, high-volume deployments.
+RAHAT-FCA speaks the same task channel the Messenger application uses — the LightSpeed protocol over MQTT — and falls back to proven web endpoints transparently. It ships with full MIRAI V2 compatibility, a local-first session architecture (cookies never leave the machine), UA fingerprint locking, an anti-lock session guard, and bounded-memory delivery infrastructure designed for long-running, high-volume deployments.
 
 ---
 
@@ -19,7 +19,7 @@ Nexus-FCA speaks the same task channel the Messenger application uses — the Li
 
 **Native LightSpeed operations (v5.1–v5.3).** Message sending, edits, unsends, reactions, mentions, locations, attachments, polls, nicknames, group images, thread emoji, participants, admin status — and as of v5.3.0, mute, rename, member removal, group creation, message-request acceptance and poll voting — are published as native `/ls_req` tasks with wire shapes verified against independent open-source protocol references. Every operation degrades gracefully to the equivalent web endpoint on publish failure, task rejection or a missing acknowledgement; every fallback is idempotent.
 
-**Session Vault (v5.2.1+).** Facebook rotates session cookies while the process runs. The vault mirrors every refreshed cookie state to a private JSON endpoint (`NEXUS_SESSION_VAULT_URL`) and restores the freshest copy at boot, so restarts never replay a dead `APPSTATE_JSON`. Failed copies are fingerprinted and alternate sources are tried automatically on the retry loop.
+**Session Vault (v5.2.1+).** Facebook rotates session cookies while the process runs. The vault mirrors every refreshed cookie state to a private JSON endpoint (`RAHAT_SESSION_VAULT_URL`) and restores the freshest copy at boot, so restarts never replay a dead `APPSTATE_JSON`. Failed copies are fingerprinted and alternate sources are tried automatically on the retry loop.
 
 **Calm checkpoint handling (v5.2.4).** Graph error `1357004` — an account-level enforcement signal — is short-circuited instead of masked: no synthetic fallbacks, no backoff-less reconnect hammering. The session is handed to the relogin contract and the process recovers patiently (15 → 30 → 60 minute retry bands, health server bound).
 
@@ -48,7 +48,7 @@ Nexus-FCA speaks the same task channel the Messenger application uses — the Li
 Requires Node.js >= 20.
 
 ```bash
-npm install nexus-fca
+npm install rahat-khan-rs-fca
 ```
 
 ## Quick Start
@@ -56,7 +56,7 @@ npm install nexus-fca
 **Option 1 — AppState (cookie) login (recommended)**
 
 ```js
-const login = require('nexus-fca');
+const login = require('rahat-khan-rs-fca');
 
 (async () => {
   const api = await login({ appState: require('./appstate.json') }, {
@@ -99,7 +99,7 @@ const api = await login({ appState: require('./appstate.json') }, {
 Facebook rotates `xs`/`fr` cookies during a live session; a persisted `APPSTATE_JSON` therefore ages out while the process runs — the primary cause of cookie-death restart loops on ephemeral hosts.
 
 1. Host a private JSON store (a private [jsonbin](https://jsonbin.io) bin, or any HTTP JSON endpoint).
-2. Set `NEXUS_SESSION_VAULT_URL` (and `NEXUS_SESSION_VAULT_TOKEN` when required).
+2. Set `NEXUS_SESSION_VAULT_URL` (and `RAHAT_SESSION_VAULT_TOKEN` when required).
 3. Seed it once with a fresh cookie export.
 
 From then on the vault is the source of truth: refreshed cookie states are mirrored to it (with a quota guard so only real cookie changes are written, at most one `PUT` per 5 minutes) and the boot flow restores the freshest copy. If a login fails, the bot fingerprints the exact copy that failed and alternates sources on the retry loop instead of replaying the same dead session.
@@ -127,9 +127,9 @@ All native operations flow through one internal publisher that owns the `/ls_req
 | `userAgent` | safe Chrome/141 | Explicit UA; becomes the session-locked fingerprint |
 | `fingerprintLock` | `true` | One stable UA per session; `false` = legacy rotation |
 | `randomUserAgent` | `false` | Deliberate per-request UA rotation (opt-in) |
-| `appStatePath` | auto | Where cookies are persisted (env `NEXUS_APPSTATE_PATH`) |
-| `credentialsPath` | auto | Where email/password are stored (env `NEXUS_CREDENTIALS_PATH`) |
-| `backupPath` | auto | Cookie backup dir (env `NEXUS_BACKUP_PATH`) |
+| `appStatePath` | auto | Where cookies are persisted (env `RAHAT_APPSTATE_PATH`) |
+| `credentialsPath` | auto | Where email/password are stored (env `RAHAT_CREDENTIALS_PATH`) |
+| `backupPath` | auto | Cookie backup dir (env `RAHAT_BACKUP_PATH`) |
 | `autoLogin` | `true` | Self-healing re-login when cookies die |
 | `autoSave` / `safeMode` | `true` | Save credentials / conservative defaults |
 | `persistentDevice` | `true` | Device fingerprint persistence |
@@ -140,7 +140,7 @@ All native operations flow through one internal publisher that owns the `/ls_req
 | `forceLogin` | `false` | Force fresh login instead of appstate reuse |
 | `autoMarkRead` / `updatePresence` | `false` | Read receipts / presence |
 | `emitReady` | `false` | Emit a `ready` event after connect |
-| `bypassRegion` | – | Force region (`PRN` etc., env `NEXUS_BYPASS_REGION`) |
+| `bypassRegion` | – | Force region (`PRN` etc., env `RAHAT_BYPASS_REGION`) |
 | `proxy` | – | `http://` / `socks5://` proxy |
 | `pageID` | – | Operate as a Facebook Page |
 | `mqttMaxReconnectAttempts` | `Infinity` | Cap reconnect attempts (default: never give up) |
@@ -148,7 +148,7 @@ All native operations flow through one internal publisher that owns the `/ls_req
 | `antiLogout` / `facebookProtection` / `humanLikeDelay` | `true` | Protection opt-outs |
 | `logLevel` / `pauseLog` / `logRecordSize` | – | Logging control |
 
-Environment variables: `NEXUS_VERBOSE_MQTT`, `NEXUS_APPSTATE_PATH`, `NEXUS_CREDENTIALS_PATH`, `NEXUS_BACKUP_PATH`, `NEXUS_COOKIE_BACKUP_PATH`, `NEXUS_DEVICE_FILE`, `NEXUS_RANDOM_USER_AGENT`, `NEXUS_BYPASS_REGION`.
+Environment variables: `RAHAT_VERBOSE_MQTT`, `RAHAT_APPSTATE_PATH`, `RAHAT_CREDENTIALS_PATH`, `RAHAT_BACKUP_PATH`, `RAHAT_COOKIE_BACKUP_PATH`, `RAHAT_DEVICE_FILE`, `RAHAT_RANDOM_USER_AGENT`, `RAHAT_BYPASS_REGION`.
 
 ---
 
@@ -287,10 +287,10 @@ Reactions and typing indicators automatically use E2EE routes when enabled (guar
 |------|-------|
 | Generate appstate | Credential login once → save `appstate.json` → configure the bot |
 | Full replacement | Install `nexus-fca` → shim `fb-chat-api/index.js` exporting this module |
-| Direct require swap | `require('fb-chat-api')` → `require('nexus-fca')` |
+| Direct require swap | `require('fb-chat-api')` → `require('rahat-khan-rs-fca')` |
 
 ```js
-const login = require('nexus-fca');
+const login = require('rahat-khan-rs-fca');
 (async () => {
   const api = await login({ appState: require('./appstate.json') });
   api.listen((err, event) => {
@@ -361,4 +361,4 @@ Focused pull requests improving stability, safety heuristics, protocol coverage 
 
 ## License
 
-MIT © 2025–2026 Nexus (Team Nexus) — [facebook.com/profile.php?id=61572587854836](https://www.facebook.com/profile.php?id=61572587854836)
+MIT © 2025–2026 RAHAT (Team RAHAT) — [facebook.com/profile.php?id=61572587854836](https://www.facebook.com/profile.php?id=61572587854836)
