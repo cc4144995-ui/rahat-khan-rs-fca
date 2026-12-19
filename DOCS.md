@@ -1,6 +1,6 @@
-# Nexus-FCA — Documentation Overview
+# RAHAT-FCA — Documentation Overview
 
-A hardened, high-performance Facebook Messenger client library for Node.js: native LightSpeed task operations over MQTT v5, transparent web fallbacks, local-first session management and full GoatBot V2 compatibility.
+A hardened, high-performance Facebook Messenger client library for Node.js: native LightSpeed task operations over MQTT v5, transparent web fallbacks, local-first session management and full Mirai V2 compatibility.
 
 Quick links: [Complete API Reference](./COMPLETE-API-DOCS.md) · [API Methods Reference](./API-METHODS-REFERENCE.md) · [Usage Guide](./USAGE-GUIDE.md) · [Configuration Reference](./docs/configuration-reference.md) · [Deployment Guide](./docs/deployment-config.md) · [Changelog](./CHANGELOG.md)
 
