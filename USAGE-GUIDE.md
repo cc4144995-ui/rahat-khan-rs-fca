@@ -250,7 +250,7 @@ Update the bot's own profile.
 ### `changeBio(bio)`
 Updates the bot's profile bio.
 ```js
-api.changeBio("Powered by Nexus-FCA");
+api.changeBio("Powered by RAHAT-FCA");
 ```
 
 ### `changeAvatar(imageStream)`
@@ -274,7 +274,7 @@ Interact with the Facebook feed.
 Creates a new post on the bot's timeline.
 ```js
 api.createPost({
-    body: "Hello from Nexus-FCA!",
+    body: "Hello from RAHAT-FCA!",
     base_state: "EVERYONE" // Privacy
 });
 ```
